@@ -1,0 +1,611 @@
+/* ==========================================================================
+   ROYAL EMINENT DESIGN SYSTEM & GLOBAL STYLES
+   Bespoke, high-end, luxury corporate consultancy theme.
+   ========================================================================== */
+
+:root {
+  /* Brand Colors */
+  --color-navy-dark: #060b13;      /* Deep luxurious midnight background */
+  --color-navy-medium: #0b1322;    /* Medium card/section background */
+  --color-navy-light: #121e33;     /* Light accent containers */
+  --color-navy-accent: #172a45;    /* Interactive active container bg */
+  
+  --color-gold: #a98244;           /* Brand Gold (exact match from logo) */
+  --color-gold-light: #d4b26f;     /* Highlights & Hover accents */
+  --color-gold-dark: #8c672b;      /* Shadow detail gold */
+  --color-gold-shimmer: rgba(169, 130, 68, 0.2);
+  --color-gold-glow: rgba(169, 130, 68, 0.4);
+
+  --color-white: #ffffff;
+  --color-silver: #f1f5f9;         /* Premium white-silver text */
+  --color-gray-muted: #94a3b8;     /* Elegant secondary text */
+  --color-charcoal: #02060c;
+
+  /* Typography */
+  --font-serif-heading: 'Cinzel', serif;
+  --font-serif-subheading: 'Cormorant Garamond', serif;
+  --font-sans: 'Outfit', 'Inter', sans-serif;
+
+  /* Layout and Styling System */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  --border-radius-full: 9999px;
+
+  --transition-fast: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-medium: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-luxury: 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  --glass-bg: rgba(11, 19, 34, 0.7);
+  --glass-border: rgba(169, 130, 68, 0.15);
+  --glass-shadow: rgba(0, 0, 0, 0.6);
+
+  /* Global Setup */
+  scroll-behavior: smooth;
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-light);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--border-radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Modern Resets & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-navy-dark);
+  color: var(--color-silver);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  color: inherit;
+}
+
+/* Grid & Layout Helpers */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
+
+.section {
+  padding: 6rem 0;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 0;
+  }
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif-heading);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  color: var(--color-white);
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.font-subheading {
+  font-family: var(--font-serif-subheading);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+.text-gold {
+  color: var(--color-gold);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #f3d49b 0%, #a98244 50%, #f3d49b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-tagline {
+  font-family: var(--font-serif-subheading);
+  font-size: 1.25rem;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.75rem;
+  display: block;
+  font-style: italic;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  margin: 1.25rem auto 0 auto;
+}
+
+.section-title.left-align::after {
+  margin: 1.25rem 0 0 0;
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+}
+
+.section-desc {
+  font-family: var(--font-serif-subheading);
+  font-size: 1.2rem;
+  color: var(--color-gray-muted);
+  max-width: 650px;
+  margin: 0 auto 3rem auto;
+  line-height: 1.6;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.section-desc.left-align {
+  margin-left: 0;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  .section-desc {
+    font-size: 1.125rem;
+  }
+}
+
+/* ==========================================================================
+   BUTTONS (LUXURY INTERACTIONS)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 2.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-medium);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-primary {
+  background: transparent;
+  color: var(--color-white);
+  border: 1px solid var(--color-gold);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
+  z-index: -1;
+  transition: opacity var(--transition-medium);
+  opacity: 1;
+}
+
+.btn-primary:hover::before {
+  opacity: 0;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-navy-light);
+  border: 1px solid var(--color-gold-light);
+  z-index: -2;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 15px var(--color-gold-glow);
+  transform: translateY(-2px);
+  color: var(--color-gold-light);
+}
+
+.btn-secondary {
+  background: rgba(18, 30, 51, 0.6);
+  color: var(--color-white);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  background: rgba(169, 130, 68, 0.05);
+  transform: translateY(-2px);
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-gold);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-size: 0.95rem;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.btn-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-gold);
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition: transform var(--transition-medium);
+}
+
+.btn-text:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-text svg {
+  margin-left: 0.5rem;
+  transition: transform var(--transition-fast);
+}
+
+.btn-text:hover svg {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   CARDS & LUXURY EFFECTS
+   ========================================================================== */
+
+/* Shimmer Sweep Animation on Hover */
+.luxury-card {
+  background-color: var(--color-navy-medium);
+  border: 1px solid rgba(169, 130, 68, 0.1);
+  border-radius: var(--border-radius-md);
+  padding: 2.5rem 2rem;
+  transition: all var(--transition-medium);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.luxury-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+  z-index: 1;
+}
+
+.luxury-card:hover::before {
+  left: 150%;
+}
+
+.luxury-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(169, 130, 68, 0.1);
+}
+
+.luxury-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  transform: scaleX(0);
+  transition: transform var(--transition-medium);
+}
+
+.luxury-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Glassmorphism containers */
+.glass-container {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+}
+
+/* ==========================================================================
+   SCROLL REVEALS & ANIMS
+   ========================================================================== */
+
+/* Shimmer Gold Shimmer Text Animation */
+@keyframes shimmer-gold {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--color-silver) 0%,
+    var(--color-silver) 40%,
+    #f3d49b 50%,
+    var(--color-silver) 60%,
+    var(--color-silver) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-gold 8s linear infinite;
+}
+
+/* Subtle Floating Animation */
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.floating-element {
+  animation: floating 6s ease-in-out infinite;
+}
+
+/* WhatsApp Floating Accent Button */
+.whatsapp-bubble {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  background-color: #25d366;
+  border-radius: var(--border-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 0 10px rgba(37, 211, 102, 0.2);
+  color: var(--color-white);
+  font-size: 1.8rem;
+  cursor: pointer;
+  z-index: 99;
+  transition: all var(--transition-medium);
+  animation: floating 4s ease-in-out infinite;
+}
+
+.whatsapp-bubble:hover {
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6), 0 0 15px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius-full);
+  border: 1px solid #25d366;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Reveal Elements on Scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--transition-luxury), transform var(--transition-luxury);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger reveals */
+.reveal-stagger-1 { transition-delay: 0.1s; }
+.reveal-stagger-2 { transition-delay: 0.25s; }
+.reveal-stagger-3 { transition-delay: 0.4s; }
+.reveal-stagger-4 { transition-delay: 0.55s; }
+
+/* Drifting Atmospheric Glow Sculpture */
+.glow-sculpture {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.glow-sculpture-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--color-gold) 0%, transparent 70%);
+  top: -10%;
+  left: -10%;
+  animation: drift-slow 40s ease-in-out infinite alternate;
+}
+
+.glow-sculpture-2 {
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, var(--color-navy-light) 0%, transparent 80%);
+  bottom: -20%;
+  right: -10%;
+  animation: drift-slower 55s ease-in-out infinite alternate;
+}
+
+@keyframes drift-slow {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(80px, 60px) scale(1.1); }
+  100% { transform: translate(-40px, 100px) scale(0.9); }
+}
+
+@keyframes drift-slower {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-100px, -80px) scale(0.85); }
+  100% { transform: translate(60px, 50px) scale(1.05); }
+}
+
+/* ==========================================================================
+   INPUTS & CONTACT STYLES
+   ========================================================================== */
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+  position: relative;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  background: rgba(18, 30, 51, 0.5);
+  border: 1px solid rgba(169, 130, 68, 0.2);
+  border-radius: var(--border-radius-sm);
+  padding: 0.9rem 1.25rem;
+  color: var(--color-white);
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  transition: all var(--transition-medium);
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  background: rgba(18, 30, 51, 0.8);
+  box-shadow: 0 0 10px rgba(169, 130, 68, 0.15);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Interactive Background Canvas Lines */
+.canvas-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gold-thread {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-gold-dark), var(--color-gold-light), var(--color-gold-dark));
+  z-index: 1001;
+  transition: width 0.1s ease-out;
+}
